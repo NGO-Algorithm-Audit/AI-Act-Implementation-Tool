@@ -54,6 +54,7 @@ export interface IdentificationTranslations {
     no: string;
   };
   q3FormalRefTitle: string;
+  q3InformalDescription: string;
   q3SymbolicDescription: string;
   q3NoDescription: string;
   q3Description: string;
@@ -74,7 +75,6 @@ export interface IdentificationTranslations {
     formalComplaints: string;
     financial: string;
     inspection: string;
-    schools: string;
     eligibility: string;
     otherLegal: string;
     other: string;

@@ -33,7 +33,7 @@ const buildQ5Dependencies = (
   t: IdentificationTranslations,
   nsLookup: Record<string, string>,
   string1: string, // q5 = "other decisions" → this ref
-  string2: string, // q5 in [formal,financial,schools,eligibility,otherLegal] → this ref
+  string2: string, // q5 in [formal,financial,eligibility,otherLegal] → this ref
   string3: string, // q5 = "prioritization" → this ref
   string4: string, // q5_1 = yes → this ref
   string5: string  // q5_1 = no  → this ref
@@ -55,7 +55,7 @@ const buildQ5Dependencies = (
         {
           properties: {
             q5: {
-              enum: [o.formalComplaints, o.financial, o.schools, o.eligibility, o.otherLegal],
+              enum: [o.formalComplaints, o.financial, o.eligibility, o.otherLegal],
             },
             ...refToProp(string2, nsLookup[string2]),
           },
@@ -249,7 +249,6 @@ const buildImpact = (t: IdentificationTranslations, opts: ImpactOptions) => {
       o5.formalComplaints,
       o5.financial,
       o5.inspection,
-      o5.schools,
       o5.eligibility,
       o5.otherLegal,
       o5.other,
@@ -704,13 +703,14 @@ export const createIdentificationSchema = (t: IdentificationTranslations) => {
               required: ["q3_yes1", ...saving_sharing_sADM.required],
               dependencies: saving_sharing_sADM.dependencies,
             },
-            // Q3 = informal rules → Q8 directly
+            // Q3 = informal rules → ask description, then Q8
             {
               properties: {
                 q3: { enum: [o3.informal] },
+                q3_informal: { type: "string", title: t.q3InformalDescription, default: "" },
                 ...saving_sharing_AlgosADM.properties,
               },
-              required: saving_sharing_AlgosADM.required,
+              required: ["q3_informal", ...saving_sharing_AlgosADM.required],
               dependencies: saving_sharing_AlgosADM.dependencies,
             },
             // Q3 = symbolic AI → ask description, then Q8
@@ -773,6 +773,7 @@ export const createIdentificationSchema = (t: IdentificationTranslations) => {
         ...(t.q3EnumTooltips ? { "ui:enumTooltips": t.q3EnumTooltips } : {}),
       },
       q3_yes1: { "ui:id": "q3.1", "ui:widget": "textarea" },
+      q3_informal: { "ui:id": "q3.1", "ui:widget": "textarea" },
       q3_symbolic: { "ui:id": "q3.1", "ui:widget": "textarea" },
       q3_no: { "ui:id": "q3.1", "ui:widget": "textarea" },
       q4: {

@@ -2,7 +2,6 @@
 flowchart LR
 
     classDef Q fill:#daeaf7,stroke:#005aa7,color:#000
-    classDef mid fill:#fffde7,stroke:#ffc107,color:#555
     classDef pA fill:#eaeff5,stroke:#6B8A9E,color:#4a6d8c
     classDef pB fill:#fff3ea,stroke:#e06010,color:#7a3a00
     classDef pC fill:#fffff0,stroke:#b8860b,color:#7a5e00
@@ -13,8 +12,6 @@ flowchart LR
     classDef cat_prof fill:#e0e7ff,stroke:#4f46e5,color:#000,font-weight:bold
     classDef oNone fill:#f5f5f5,stroke:#adb5bd,color:#6c757d
     linkStyle default stroke:#005AA7,stroke-width:1.2px
-
-    START([▶ Start]) --> Q1
 
     %% ════════ PHASE 1 — Routing  Q1 · Q2 · Q3 ════════
     Q1["Q1 · What is the outcome<br/>of the application?"]:::Q
@@ -40,7 +37,7 @@ flowchart LR
     PATH_A & PATH_B & PATH_C --> Q4
 
     Q4["Q4 · Are personal data<br/>being processed?"]:::Q
-    Q4 -->|"No — skip Q5 / Q6 / Q7"| INTER
+    Q4 -->|"No — skip Q5 / Q6 / Q7"| Q8
     Q4 -->|"Yes"| GDPR_CAT
 
     GDPR_CAT["Personal data applies"]:::cat_gdpr
@@ -58,20 +55,16 @@ flowchart LR
     Q6 -->|"No"| Q7
 
     SADM_SHARING["💡 sADM may apply<br/>(indirect — sharing<br/>Art. 22 GDPR)"]:::cat_sadm
-    SADM_SHARING --> INTER
+    SADM_SHARING --> Q8
 
     Q7["Q7 · Output stored longer<br/>than the primary process?"]:::Q
     Q7 -->|"Yes"| SADM_STORAGE
-    Q7 -->|"No"| INTER
+    Q7 -->|"No"| Q8
 
     SADM_STORAGE["💡 sADM may apply<br/>(indirect — long-term storage<br/>Art. 22 GDPR)"]:::cat_sadm
-    SADM_STORAGE --> INTER
-
-    INTER(["◆ Intermediate checkpoint"]):::mid
+    SADM_STORAGE --> Q8
 
     %% ════════ PHASE 3 — Impact  Q8 · Q9 · Q10 · Q11 · Q12 ════════
-    INTER --> Q8
-
     Q8["Q8 · Is a decision made<br/>for individual citizens,<br/>organisations, or employees?"]:::Q
     Q8 -->|"No — Path A only"| NONE_Q8["❌ None"]:::oNone
     Q8 -->|"No — Path B or C"| Q11
@@ -92,7 +85,7 @@ flowchart LR
     Q9 -->|"other"| Q9OTHER["Path A → ❌ None<br/>Path B → ❌ None<br/>Path C → ✅ AI system"]:::oNone
     Q9 -->|"prioritisation<br/>Path A only"| SADM_PRIO["❌ None<br/>(Path A skips Q12)"]:::oNone
     Q9 -->|"prioritisation"| Q12PRIO
-    Q9 -->|"formal complaints · financial ·<br/>schools · eligibility · legal"| Q12HIGH
+    Q9 -->|"formal complaints · financial ·<br/>eligibility · legal"| Q12HIGH
     Q9 -->|"inspection"| Q10
 
     Q10["Q10 · Is the check or<br/>investigation particularly intrusive?"]:::Q

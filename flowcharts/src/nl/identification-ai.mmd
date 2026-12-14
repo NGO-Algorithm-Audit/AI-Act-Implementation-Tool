@@ -9,7 +9,7 @@ flowchart LR
     classDef cat_none fill:#f5f5f5,stroke:#adb5bd,color:#6c757d
     linkStyle default stroke:#005AA7,stroke-width:1.2px
 
-    Q1["V1 · Uitkomst van<br/>de toepassing?"]:::Q
+    Q1["V1 · Uitkomst van<br/>de applicatie?"]:::Q
     Q1 -->|"score / label / aanbeveling /<br/>beslissing / content / herkenning"| Q2
     Q1 -->|"alleen dashboard of alleen anders"| PATH_A
 
@@ -19,7 +19,7 @@ flowchart LR
     Q2 -->|"Geen data"| Q3
 
     Q3["V3 · Automatisering van door<br/>mensen opgestelde regels?"]:::Q
-    Q3 -->|"Een-op-een met wet- of regelgeving"| PATH_A
+    Q3 -->|"Eén-op-één met wet- of regelgeving"| PATH_A
     Q3 -->|"Informele regels of Nee"| PATH_B
     Q3 -->|"Symbolische AI"| PATH_C
 

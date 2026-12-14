@@ -7,7 +7,7 @@ flowchart LR
     linkStyle default stroke:#005AA7,stroke-width:1.2px
 
     %% ════════ Fase 1 — laat de routering überhaupt een algoritme toe? ════════
-    Q1["V1 · Uitkomst van<br/>de toepassing?"]:::Q
+    Q1["V1 · Uitkomst van<br/>de applicatie?"]:::Q
     Q1 -->|"score / label / aanbeveling /<br/>beslissing / content / herkenning"| Q2
     Q1 -->|"alleen dashboard of alleen anders"| NONE_RULES["❌ Geen impactvol algoritme<br/>(regelgebaseerd / niet-actionable)"]:::cat_none
 
@@ -17,7 +17,7 @@ flowchart LR
     Q2 -->|"Geen data"| Q3
 
     Q3["V3 · Automatisering van door<br/>mensen opgestelde regels?"]:::Q
-    Q3 -->|"Een-op-een met wet- of regelgeving"| NONE_RULES
+    Q3 -->|"Eén-op-één met wet- of regelgeving"| NONE_RULES
     Q3 -->|"Informele regels of Nee"| Q8
     Q3 -->|"Symbolische AI"| Q8
 
@@ -33,7 +33,7 @@ flowchart LR
     Q9["V9 · Soort beslissing?"]:::Q
     Q9 -->|"anders"| NONE_NOIMPACT
     Q9 -->|"prioritering"| Q12
-    Q9 -->|"formele klachten · financieel ·<br/>scholen · in aanmerking · juridisch"| Q12
+    Q9 -->|"formele klachten · financieel ·<br/>in aanmerking · juridisch"| Q12
     Q9 -->|"controle/onderzoek"| Q10
 
     Q10["V10 · Bijzonder ingrijpend?"]:::Q
